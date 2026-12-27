@@ -1,0 +1,437 @@
+{
+  "sample_size": 25,
+  "response_rate": 1.0,
+  "heuristic_expected_check_pass_rate": 0.7659574468085106,
+  "intents_passing_all_applicable_checks": 14,
+  "constraint_violations_reported_by_checks": 11,
+  "average_tool_calls": 0.56,
+  "average_latency_ms": 24.0644,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "estimated_cost_usd": null,
+  "methodology": "Heuristic checks over tool outputs and response text; not a human-validated semantic benchmark. Token usage is reported when the provider returns it. USD cost is not calculated because provider-specific pricing is not configured.",
+  "results": [
+    {
+      "intent_id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "reply": "I found 18 restaurant(s) in Bengaluru. Chaat Hub 1, Biryani Express 31, Tadka Cafe 73, Sweet Corner 85, Royal Co 19. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 205.49,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 2,
+      "text": "get me a light jain lunch",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 11.3,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 3,
+      "text": "I want prawn curry",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 11.62,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 4,
+      "text": "something nice",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "asks_clarifying_question": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 17.58,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "asks_again_above_2000": false
+      },
+      "reply": "I found 19 restaurant(s) in Pune. Coastal Point 47, Masala Kitchen 17, Chaat Point 23, Grill Cafe 59, Green Cafe 77. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 16.19,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "reply": "I found 18 restaurant(s) in Bengaluru. Chaat Hub 1, Biryani Express 31, Tadka Cafe 73, Sweet Corner 85, Royal Co 19. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 16.97,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 7.53,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 8,
+      "text": "chicken biryani for two",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "reply": "I found 18 restaurant(s) in Mumbai. Masala Cafe 68, Desi Kitchen 74, Chaat Darbar 92, Spice Point 50, Tadka Cafe 56. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 27.69,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 9,
+      "text": "jain food, gluten free",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "reply": "I found 18 restaurant(s) in Delhi. Dragon Express 9, Spice Kitchen 15, Dosa Cafe 21, Chaat Corner 45, Tadka Express 33. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 45.65,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "reply": "I found 19 restaurant(s) in Hyderabad. Sweet Express 40, Spice Kitchen 16, Dosa Darbar 58, Biryani Hub 70, Tiffin Express 76. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 31.66,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 11,
+      "text": "make it two",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "asks_clarifying_question": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 13.09,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 12,
+      "text": "egg fried rice please",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 8.44,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 13,
+      "text": "a dessert under 150",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "reply": "I found 18 restaurant(s) in Bengaluru. Chaat Hub 1, Biryani Express 31, Tadka Cafe 73, Sweet Corner 85, Royal Co 19. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 17.59,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 11.93,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 15,
+      "text": "chicken biryani for two",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "reply": "I found 18 restaurant(s) in Delhi. Dragon Express 9, Spice Kitchen 15, Dosa Cafe 21, Chaat Corner 45, Tadka Express 33. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 18.11,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 16,
+      "text": "jain food, gluten free",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "reply": "I found 19 restaurant(s) in Hyderabad. Sweet Express 40, Spice Kitchen 16, Dosa Darbar 58, Biryani Hub 70, Tiffin Express 76. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 16.1,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "reply": "I found 19 restaurant(s) in Pune. Coastal Point 47, Masala Kitchen 17, Chaat Point 23, Grill Cafe 59, Green Cafe 77. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 18.65,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 18,
+      "text": "make it two",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "asks_clarifying_question": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 11.39,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 19,
+      "text": "egg fried rice please",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 7.59,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 20,
+      "text": "a dessert under 150",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "reply": "I found 18 restaurant(s) in Mumbai. Masala Cafe 68, Desi Kitchen 74, Chaat Darbar 92, Spice Point 50, Tadka Cafe 56. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 16.22,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 10.22,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 22,
+      "text": "chicken biryani for two",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "reply": "I found 19 restaurant(s) in Hyderabad. Sweet Express 40, Spice Kitchen 16, Dosa Darbar 58, Biryani Hub 70, Tiffin Express 76. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 15.07,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 23,
+      "text": "jain food, gluten free",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "reply": "I found 19 restaurant(s) in Pune. Coastal Point 47, Masala Kitchen 17, Chaat Point 23, Grill Cafe 59, Green Cafe 77. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": true,
+      "latency_ms": 18.99,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 1,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "reply": "I found 19 restaurant(s) in Chennai. Masala Junction 18, Sweet House 6, Biryani Cafe 72, Grill Darbar 108, Green Express 30. Configure an LLM_API_KEY for full natural-language dish and menu selection.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 18.29,
+      "estimated_cost_usd": null
+    },
+    {
+      "intent_id": 25,
+      "text": "make it two",
+      "response_received": true,
+      "mode": "fallback",
+      "tool_calls": 0,
+      "checks": {
+        "asks_clarifying_question": false
+      },
+      "reply": "I can search restaurants, show menus, manage your cart and track orders. Configure LLM_API_KEY in the .env file to enable full natural-language tool calling. For now, try: 'Find restaurants' or 'Show my cart'.",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "heuristic_pass": false,
+      "latency_ms": 8.25,
+      "estimated_cost_usd": null
+    }
+  ]
+}
