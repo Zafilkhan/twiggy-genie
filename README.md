@@ -1,35 +1,107 @@
-# Twiggy Genie — AI food-ordering assistant
+# Twiggy Genie 🍽️
+### AI-Powered Food Ordering Assistant
 
-Twiggy Genie is a local full-stack demo built from the supplied dataset of **120 restaurants, 3,000 dishes and 40 sample intents**. It contains a FastAPI commerce API, an authenticated Streamable HTTP MCP server, a React/Vite frontend and an OpenAI-compatible LLM tool-calling agent.
+Twiggy Genie is a full-stack AI food-ordering demo that allows users to discover restaurants, browse menus, manage their cart, preview orders and track simulated orders through a conversational assistant.
+
+**Project status:** Academic demonstration/prototype. It uses sample restaurant data and simulated order progression. It does not integrate with real restaurants, payment gateways or delivery partners.
 
 ## Features
 
-- FastAPI + SQLite commerce API: demo token, signup/login, profile, restaurant search, menus, user-scoped cart, order preview/place/track/cancel and status simulator.
-- Passwords for email signup are PBKDF2-SHA256 hashed. Existing plaintext local demo passwords are upgraded to a hash at the next successful login.
-- Eight MCP tools at `/mcp`: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`.
-- LLM tool calling via Groq by default, or another OpenAI-compatible API by changing `.env`.
-- Tool-call trace displayed in the chat UI; direct restaurant/menu browsing and live cart.
-- Login, account signup and demo-session entry in the frontend; cart quantity controls.
-- Bounded LLM context, compact database tool payloads, deterministic explicit-confirmation gate for LLM order placement and bounded 429 retry/backoff.
-- Exact dish ID deduplication in LLM menu context; database price and eligibility fields are retained unchanged.
-- Backend-enforced diet/allergen restrictions, closed-restaurant rejection, per-user isolation, short-lived single-use preview IDs, and explicit approval before placing an order. Orders above ₹2,000 require an additional explicit approval flag.
-- Demo order lifecycle: `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED` via the authenticated simulator endpoint.
-- Heuristic evaluation runner over the supplied intent data.
+- Restaurant search by city, cuisine, rating, vegetarian preference, price and ETA.
+- Restaurant menu browsing and dish selection.
+- User signup, login and demo-session access.
+- Add dishes, view cart, update quantities and remove items.
+- Order preview and explicit confirmation before placement.
+- Order tracking and cancellation.
+- AI conversational assistant using Groq / OpenAI-compatible APIs.
+- MCP server with eight typed tools.
+- Backend-enforced dietary and allergen restrictions.
+- Order confirmation and validation safeguards.
+
+## Dataset
+
+The project includes:
+- 120 restaurants
+- 3,000 dishes
+- 40 sample evaluation intents
+
+This is demonstration data, not live restaurant inventory.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> FE[React + Vite Frontend]
+    FE --> API[FastAPI Backend]
+    FE --> AGENT[AI Agent]
+    AGENT --> LLM[Groq LLM]
+    AGENT --> API
+    MCP[MCP Server] --> API
+    API --> DB[(SQLite Database)]
+    API --> DATA[Restaurant Dataset]
+```
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| AI Model | Groq / OpenAI-compatible LLM |
+| Agent | LLM Function Calling |
+| MCP | Python MCP SDK |
+| Testing | Pytest |
+
+## Project Structure
+
+```text
+twiggy-genie/
+├── backend/
+│   ├── app/main.py
+│   ├── scripts/import_dataset.py
+│   └── requirements.txt
+├── mcp_server/
+│   ├── server.py
+│   └── requirements.txt
+├── genie/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   ├── services/api.js
+│   │   └── style.css
+│   └── package.json
+├── data/
+├── evals/
+├── tests/
+├── .env.example
+├── ARCHITECTURE.md
+├── DEPLOYMENT.md
+└── README.md
+```
 
 ## Requirements
 
-- Python 3.11+ (3.12 recommended)
-- Node.js 20+ (LTS recommended) and npm
-- A Groq API key or another OpenAI-compatible LLM API key for full LLM mode. The commerce app and direct browsing work without an LLM key; chat then uses a limited fallback mode.
+- Python 3.11+
+- Node.js 20+
+- npm
+- Git
+- Groq API key for full conversational AI functionality.
 
-## Windows setup (Command Prompt / CMD)
+## Installation and Execution (Windows)
 
-Extract the project ZIP. Open **three separate CMD windows**. Commands below assume the folder is `D:\twiggy-genie-complete\twiggy-genie-complete`; change the path if yours differs.
-
-### 1. Backend — Terminal 1
+Clone the repository:
 
 ```cmd
-cd /d D:\twiggy-genie-complete\twiggy-genie-complete
+git clone https://github.com/Zafilkhan/twiggy-genie.git
+cd twiggy-genie
+```
+
+### 1. Backend
+
+Open Terminal 1:
+
+```cmd
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r backend\requirements.txt
@@ -37,95 +109,144 @@ python backend\scripts\import_dataset.py
 uvicorn backend.app.main:app --reload --port 8000
 ```
 
-Check `http://127.0.0.1:8000/health` and API docs at `http://127.0.0.1:8000/docs`. Leave this terminal running.
+Backend: http://127.0.0.1:8000
 
-### 2. MCP server — Terminal 2
+API documentation: http://127.0.0.1:8000/docs
+
+### 2. MCP Server
+
+Open Terminal 2:
 
 ```cmd
-cd /d D:\twiggy-genie-complete\twiggy-genie-complete
+cd twiggy-genie
 .venv\Scripts\activate
 pip install -r mcp_server\requirements.txt
 set COMMERCE_API_URL=http://127.0.0.1:8000
 python mcp_server\server.py
 ```
 
-MCP endpoint: `http://127.0.0.1:8001/mcp`. Requests must include `Authorization: Bearer <user-token>`. The MCP dependency is intentionally pinned to SDK v1 (`mcp[cli]>=1.9,<2`) because this code uses the v1 `FastMCP` API. You can also double-click `START_MCP.cmd`.
+MCP endpoint: http://127.0.0.1:8001/mcp
 
-### 3. Frontend — Terminal 3
+### 3. Frontend
 
-Install Node.js LTS from https://nodejs.org/ if `node -v` or `npm -v` is not recognized.
+Open Terminal 3:
 
 ```cmd
-cd /d D:\twiggy-genie-complete\twiggy-genie-complete\genie
+cd twiggy-genie\genie
 npm install
 npm run dev
 ```
 
-Open the localhost URL printed by Vite (normally `http://localhost:5173`). Leave all three terminals running. You can also double-click `START_FRONTEND.cmd`.
+Open http://localhost:5173
 
-## Enable the LLM
+Keep all three terminals running.
 
-1. In the project root, copy `.env.example` to `.env`.
-2. Put your provider API key in `LLM_API_KEY`.
-3. Default settings use Groq: `LLM_BASE_URL=https://api.groq.com/openai/v1` and `LLM_MODEL=llama-3.3-70b-versatile`.
-4. The sample `.env.example` uses `openai/gpt-oss-120b`, which was the model used during this project update. Keep the model name aligned with the models enabled for your provider account.
-5. The agent now bounds recent chat history, compacts menu/tool payloads, caps completion output and retries transient Groq 429 responses using the provider retry delay. These measures reduce token pressure but cannot exceed the provider's account TPM quota.
-5. Restart the backend after editing `.env`.
+## Configure the LLM
 
-Never paste API keys into chat, commit `.env`, or expose the key in the frontend. The LLM key is read only by the backend. The frontend calls `/api/agent/chat`; the backend calls the LLM provider and executes typed tool calls against the commerce API.
+Create `.env` in the project root using `.env.example` as a template.
 
-## API quick checks
+```env
+LLM_API_KEY=your_api_key
+LLM_PROVIDER=groq
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=llama-3.3-70b-versatile
+```
 
-- `GET /health`
-- `POST /api/eval/token` with `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}` returns a bearer token.
-- `POST /api/orders/approve` records the user's explicit approval of a valid preview. For totals above ₹2,000, send `{"confirmation_id":"...","high_value_approved":true}` only after separate approval.
-- `POST /api/orders/place` accepts only the approved preview ID; it rejects direct placement without a prior approval record.
-- Use `Authorization: Bearer <token>` for protected endpoints.
-- Swagger UI: `http://127.0.0.1:8000/docs`
+Use a model enabled for your provider account. Never commit `.env` or expose your API key in frontend code.
 
-## Tests and evaluation
+## Demo Workflow
 
-From the project root, with the backend dependencies installed:
+1. Start the backend, MCP server and frontend.
+2. Start a demo session or log in.
+3. Search restaurants in a city.
+4. Open a restaurant menu.
+5. Select a dish and add it to the cart.
+6. View and verify the cart.
+7. Enter a delivery address.
+8. Request an order preview.
+9. Explicitly approve the preview before placing the order.
+10. Track or cancel an eligible demo order.
+
+Example prompts:
+
+```text
+Find vegetarian restaurants in Bengaluru
+Show me the menu of Chaat Hub 1
+Add Medu Vada to my cart
+Show my cart
+Preview my order
+```
+
+## MCP Tools
+
+1. search_restaurants
+2. get_menu
+3. add_to_cart
+4. view_cart
+5. preview_order
+6. place_order
+7. track_order
+8. cancel_order
+
+## Main API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Backend health |
+| POST | /api/auth/signup | Register user |
+| POST | /api/auth/login | Login |
+| GET | /api/profile | User profile |
+| GET | /api/restaurants | Search restaurants |
+| GET | /api/restaurants/{id}/menu | Get menu |
+| POST | /api/cart/items | Add dish |
+| GET | /api/cart | View cart |
+| PUT | /api/cart/items/{id} | Update cart item |
+| DELETE | /api/cart/items/{id} | Remove cart item |
+| POST | /api/orders/preview | Preview order |
+| POST | /api/orders/approve | Approve preview |
+| POST | /api/orders/place | Place approved order |
+| GET | /api/orders/{id} | Track order |
+| POST | /api/agent/chat | AI assistant |
+
+Protected API routes require a Bearer token.
+
+## Testing and Evaluation
+
+Run tests from the project root:
 
 ```cmd
+.venv\Scripts\activate
 pip install pytest
 pytest -q
 ```
 
-Run the sample intent suite while the backend is running:
+Run the sample intent evaluation while the backend is running:
 
 ```cmd
 python evals\run_evals.py --limit 25
 ```
 
-The runner writes `evals/results.json`. Its natural-language expectation checks are heuristic, not a human-validated semantic benchmark. LLM token/cost billing is not available from this local app, so cost is not measured. Do not present the heuristic pass rate as a certified model quality score.
+Results are saved in `evals/results.json`.
 
-## Important implementation notes and limitations
+**Evaluation note:** The sample intent runner uses heuristic expectation checks. Its pass rate is not a certified semantic model-quality benchmark.
 
-- The supplied data has restaurant coordinates but no user destination coordinates. ETA is a demo estimate using a city-centre proxy, not a live maps/routing ETA.
-- The order simulator is manually advanced from the order-tracking UI; it does not represent a real restaurant or courier integration.
-- The no-key chat fallback is intentionally limited. Full natural-language multi-turn reasoning and tool selection require a configured LLM key.
-- MCP uses the authenticated bearer token on each HTTP request. Validate with MCP Inspector or your target MCP client before deployment; local automated tests cover commerce API behaviour, not a full remote MCP client handshake.
-- CORS is permissive for local development. Restrict allowed origins, add HTTPS/rate limiting/observability, and use PostgreSQL or another persistent production database before public deployment.
-- Dataset descriptions are untrusted content. The agent system prompt instructs the LLM to ignore instructions embedded in restaurant/menu content; backend diet/allergen and order-confirmation checks remain authoritative.
+## Security and Limitations
 
-## Project layout
+- Passwords are hashed using PBKDF2-SHA256.
+- Dietary and allergen restrictions are validated by the backend.
+- Order placement requires explicit approval.
+- SQLite is used for local demonstration; persistent PostgreSQL is recommended for production.
+- ETA is a demo estimate, not a live routing calculation.
+- Order status is simulated; there is no real courier or restaurant integration.
+- No real payment processing is implemented.
+- Configure HTTPS, restricted CORS and production monitoring before public deployment.
 
-```text
-backend/       FastAPI commerce API and dataset importer
-mcp_server/    Streamable HTTP MCP server and eight typed tools
-genie/         React + Vite web app
-data/          restaurants, dishes and sample intent data
-evals/         intent evaluation runner and results
- tests/        API and policy regression tests
-```
+## Deployment
 
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment guidance. Live deployment should only be considered complete after all service URLs have been tested.
 
-## Troubleshooting: Invalid bearer token in Genie
+---
 
-If the browser shows **Invalid bearer token**, the frontend may have an old token saved in browser `localStorage` from a previous database/session. This version detects HTTP 401 responses, clears the stale session, and returns to the session setup screen. Choose your city, diet, allergens and budget, then click **Start ordering** to request a fresh token from `POST /api/eval/token`.
+**Repository:** https://github.com/Zafilkhan/twiggy-genie
 
-If it persists, confirm that the frontend and backend were started from this same extracted project folder, restart the backend, and hard-refresh with `Ctrl+Shift+R`. Never share bearer tokens or API keys.
-
-
-See [IMPROVEMENT_NOTES.md](IMPROVEMENT_NOTES.md) for the changes in this update and the final local verification checklist.
+**Made for academic demonstration and learning.**
